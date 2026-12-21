@@ -1,0 +1,6 @@
+{
+  "name": "cs2-pro",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
