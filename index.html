@@ -4,395 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Droga do pro w CS2</title>
-<meta name="claude:search" content="Polska strona treningowa do Counter-Strike 2: codzienna checklista treningu, plan tygodniowy, ścieżka rang Premier, ćwiczenia aimu, wiedza o mapach i granatach, konfig do treningu, kalkulator eDPI i czułości oraz dziennik postępów. Piaskowe barwy w stylu mapy Dust2 z niebieskim akcentem CT.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ecdcb9,#1d1a15);--bg2:light-dark(#e2cfa6,#26221b);--card:light-dark(#f6ecd6,#2d2820);--ink:light-dark(#1d1a14,#f1e6cf);--mut:light-dark(#5e5443,#b8a988);--ct:light-dark(#2f5fc4,#7aa2ff);--t:light-dark(#b4521f,#f08a4b);--line:light-dark(#cdb88c,#40392d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0 0 .4em}
-h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:20px}
-section{padding:56px 16px}.w{max-width:1240px;margin:0 auto}
-p{max-width:68ch}.mut{color:var(--mut)}.small{font-size:14px;color:var(--mut)}
-button,input,select{font:inherit;font-size:16px;color:var(--ink)}
-button{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ct);color:#fff;font-weight:600;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-input,select{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+.w{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--ct);outline-offset:2px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
-.card{background:var(--card);border-radius:14px;padding:20px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
-nav .w{display:flex;gap:6px;align-items:center;padding:8px 16px;overflow-x:auto}
+nav .w{display:flex;gap:6px;align-items:center;padding:8px 16px;min-height:60px}
 nav b{font-family:"Chakra Petch";font-size:20px;margin-right:12px;white-space:nowrap}
-nav a{color:inherit;text-decoration:none;padding:10px 10px;border-radius:6px;white-space:nowrap;font-weight:500;font-size:15px}
-nav a:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
-@media(max-width:900px){nav{position:static}}
-</style>
-<nav><div class="w"><b>CS2 → PRO</b>
-<a href="#dzis">Dziś</a><a href="#rangi">Rangi</a><a href="#plan">Plan</a><a href="#aim">Aim</a><a href="#mapy">Mapy</a><a href="#konfig">Konfig</a><a href="#czulosc">Czułość</a><a href="#postepy">Postępy</a><a href="#filmy">Filmy</a><a href="#steam">Steam</a>
-<span id="auth" style="margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap"></span>
-</div></nav>
-<style>
-.login{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;background:#171a21;color:#fff!important;font-weight:600;text-decoration:none}
+nav a{color:inherit;text-decoration:none;padding:10px;border-radius:6px;white-space:nowrap;font-weight:500;font-size:15px}
+#links{display:flex;gap:6px;overflow-x:auto}
+.login{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px!important;border-radius:8px;background:var(--ct);color:#fff!important;font-weight:600}
 .av{width:34px;height:34px;border-radius:6px}
 </style>
+<nav><div class="w">
+<b>CS2 → PRO</b>
+<span id="links"></span>
+<span id="auth" style="margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap"></span>
+</div></nav>
 
 <style>
-.hero{background:var(--bg2);padding-top:40px}
-.hero .w{display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
-.hero h1{font-size:clamp(40px,6.5vw,68px)}
-.hero h1 span{color:var(--t)}
-.today{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 0 var(--line)}
-.today-top{display:flex;gap:18px;align-items:center;margin-bottom:14px}
-.ring{width:92px;height:92px;flex:none}
-.ring text{font:700 22px "Chakra Petch";fill:var(--ink)}
-.task{display:flex;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--line);cursor:pointer}
-.task input{width:24px;height:24px;min-height:0;accent-color:var(--ct);flex:none}
-.task .m{margin-left:auto;font-weight:600;color:var(--mut);white-space:nowrap;font-size:15px}
-.task.done span:first-of-type{text-decoration:line-through;color:var(--mut)}
-.streak{font-family:"Chakra Petch";font-size:15px;color:var(--t)}
-@media(max-width:820px){.hero .w{grid-template-columns:1fr}}
+main{flex:1;display:grid;place-items:center;padding:56px 16px;text-align:center}
+main h1{font-size:clamp(40px,6.5vw,68px)}
+main h1 span{color:var(--t)}
+main p{color:var(--mut);max-width:60ch;margin:0 auto}
 </style>
-<section class="hero" id="dzis"><div class="w">
-<div>
-<h1>Trenuj codziennie,<br><span>a ranga przyjdzie sama</span></h1>
-<p>Twoje centrum treningu do CS2: codzienny plan, ćwiczenia aimu, mapy i granaty, konfig do treningu, czułość i dziennik postępów. Wszystko w jednym miejscu.</p>
-<p class="mut">Odhaczaj zadania po kolei. Lista czyści się sama każdego dnia, a passa liczy, ile dni z rzędu zrobiłeś cały trening.</p>
-</div>
-<div class="today">
-<div class="today-top">
-<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="var(--ct)" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/><text id="ringTxt" x="50" y="58" text-anchor="middle">0%</text></svg>
-<div><h3 style="margin:0">Dzisiejszy trening</h3><div class="mut" id="todayMin"></div><div class="streak" id="streak"></div></div>
-</div>
-<div id="tasks"></div>
-</div>
-</div></section>
+<main><div>
+<h1>Droga do <span>pro w CS2</span></h1>
+<p>Strona w budowie. Nowe sekcje pojawiają się jedna po drugiej.</p>
+</div></main>
 
 <style>
-.rank{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.rank .bar{height:14px;border-radius:7px}
-.rank b{font-family:"Chakra Petch";font-size:18px}
-@media(max-width:600px){.rank{grid-template-columns:1fr;gap:4px}}
-</style>
-<section id="rangi"><div class="w">
-<h2>Na każdym poziomie skup się na czymś innym</h2>
-<p class="mut">Progi Premier w kolorach, jakie widzisz w grze. Na niskich rangach wygrywa się celowaniem i podstawami, a wyżej decyduje granie z drużyną i granaty.</p>
-<div id="ranks"></div>
-</div></section>
-
-<style>
-#plan{background:var(--ink);color:var(--bg)}
-#plan .mut{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.prow{display:grid;grid-template-columns:170px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:9px 0}
-.prow .b{height:26px;border-radius:5px;background:var(--t)}
-.prow .b.ct{background:var(--ct)}
-.prow span:last-child{text-align:right;font-weight:600}
-.days{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-.days button{background:transparent;color:var(--bg);border:2px solid color-mix(in srgb,var(--bg) 35%,transparent)}
-.days button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-@media(max-width:600px){.prow{grid-template-columns:110px minmax(0,1fr) 54px;font-size:15px}}
-</style>
-<section id="plan"><div class="w">
-<h2>Tydzień ok. 2 godzin dziennie, z dniem wolnym</h2>
-<p class="mut">Rozgrzewka codziennie, a reszta zmienia się w zależności od dnia. Wybierz dzień, żeby zobaczyć, ile czasu idzie na co.</p>
-<div class="days" id="days"></div>
-<div id="planRows"></div>
-<p class="mut" id="planNote"></p>
-</div></section>
-
-<style>
-.drill h3{display:flex;justify-content:space-between;gap:10px}
-.drill h3 small{font:600 14px Barlow;color:var(--ct);white-space:nowrap}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--bg2);margin:2px 4px 0 0}
-</style>
-<section id="aim"><div class="w">
-<h2>Aim to nawyk, a nie talent</h2>
-<p class="mut">Krótko i codziennie daje więcej niż trzy godziny raz w tygodniu. Celownik zawsze na wysokości głowy, przed strzałem stój w miejscu, a szybkość przyjdzie po dokładności.</p>
-<div class="grid" id="drills"></div>
-</div></section>
-
-<style>
-.vids{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.vid{background:var(--card);border-radius:14px;overflow:hidden}
-.vid .fr{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;border:0;padding:0;width:100%;display:block;border-radius:0;min-height:0}
-.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:12px;background:#e33;display:grid;place-items:center}
-.vid .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
-.vid p{margin:0;padding:12px 16px;font-weight:600}
-</style>
-<section id="filmy"><div class="w">
-<h2>Filmy: poradniki i analizy</h2>
-<p class="mut">Filmy dodajesz w pliku <code>videos.json</code> w swoim repozytorium na GitHubie.</p>
-<div class="vids" id="vids"></div>
-</div></section>
-
-<style>
-#mapy{background:var(--bg2)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tabs button{background:var(--card);color:var(--ink)}
-.tabs button[aria-pressed=true]{background:var(--t);color:#fff}
-.mapgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
-.mapgrid ul{margin:0;padding-left:20px}.mapgrid li{margin:6px 0}
-.mapgrid h3{color:var(--t)}.mapgrid .ctc h3{color:var(--ct)}
-@media(max-width:820px){.mapgrid{grid-template-columns:1fr}}
-</style>
-<section id="mapy"><div class="w">
-<h2>Ucz się jednej mapy naraz, aż będziesz ją znać na pamięć</h2>
-<p class="mut">Na początek trzy mapy grane od lat. Sprawdź w grze, jakie mapy są teraz w puli, bo Valve co jakiś czas ją zmienia. Granaty ćwicz na serwerze z konfigiem poniżej.</p>
-<div class="tabs" id="mapTabs"></div>
-<div class="mapgrid" id="mapBody"></div>
-</div></section>
-
-<style>
-pre{background:var(--ink);color:var(--bg);padding:18px;border-radius:12px;font-size:14px;line-height:1.6;margin:0}
-.copyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
-</style>
-<section id="konfig"><div class="w">
-<h2>Własny serwer do granatów i rozgrzewki</h2>
-<p class="mut">Odpal mapę z botami lub serwer lokalny, otwórz konsolę (włącz ją w ustawieniach gry) i wklej całość. Bez limitu kasy i amunicji, z podglądem toru lotu granatu.</p>
-<div class="copyrow"><b>Konfig treningowy</b><button id="copyCfg">Kopiuj</button></div>
-<pre id="cfg">sv_cheats 1; mp_limitteams 0; mp_autoteambalance 0; mp_roundtime_defuse 60; mp_roundtime 60; mp_freezetime 0; mp_buytime 9999; mp_buy_anywhere 1; mp_startmoney 60000; mp_maxmoney 60000; sv_infinite_ammo 1; ammo_grenade_limit_total 5; sv_grenade_trajectory_prac_pipreview 1; sv_showimpacts 1; bot_kick; mp_warmup_end; mp_restartgame 1</pre>
-<p class="small">Przydatne bindy: <code>bind "n" "noclip"</code> (latanie po mapie) i <code>bind "b" "sv_rethrow_last_grenade"</code> (powtórz ostatni granat).</p>
-</div></section>
-
-<style>
-#czulosc{background:var(--bg2)}
-.calc{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}
-.fields{display:grid;gap:14px}
-label{font-weight:600;display:grid;gap:6px}
-.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.res .card b{display:block;font:700 clamp(30px,5vw,44px)/1 "Chakra Petch";color:var(--ct)}
-.scale{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,var(--t),var(--ct) 35%,var(--ct) 65%,var(--t));margin:28px 0 8px}
-.scale i{position:absolute;top:-8px;width:6px;height:34px;background:var(--ink);border-radius:3px;transform:translateX(-50%)}
-.scalelab{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
-@media(max-width:820px){.calc{grid-template-columns:1fr}}
-</style>
-<section id="czulosc"><div class="w">
-<h2>Czułość: większość pro gra na niskiej</h2>
-<p class="mut">eDPI to DPI myszki pomnożone przez czułość w grze. Większość zawodowców mieści się mniej więcej w przedziale 600–1200, co daje około 35–70 cm na pełny obrót. Wybierz ustawienie i trzymaj się go przez kilka tygodni.</p>
-<div class="calc">
-<div class="fields card">
-<label for="dpi">DPI myszki<input id="dpi" type="number" inputmode="numeric" value="800" min="100" step="50"></label>
-<label for="sens">Czułość w CS2<input id="sens" type="number" inputmode="decimal" value="1.2" min="0.05" step="0.05"></label>
-<label for="target">Chcę mieć eDPI (opcjonalnie)<input id="target" type="number" inputmode="numeric" placeholder="np. 800"></label>
-<p class="small" id="targetOut" style="margin:0"></p>
-</div>
-<div>
-<div class="res">
-<div class="card"><b id="edpi">–</b>eDPI</div>
-<div class="card"><b id="cm">–</b>cm na obrót o 360°</div>
-</div>
-<div class="scale"><i id="mark"></i></div>
-<div class="scalelab"><span>200 szybko</span><span>zakres pro</span><span>2000+ bardzo szybko</span></div>
-<p id="verdict"></p>
-</div>
-</div>
-</div></section>
-
-<style>
-.log{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end}
-.chart{margin-top:26px}
-.crow{display:grid;grid-template-columns:96px minmax(0,1fr) 70px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
-.crow .b{height:20px;border-radius:4px;background:var(--ct)}
-.crow .x{background:none;color:var(--mut);min-height:36px;padding:0 8px}
-.big{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
-.big div b{display:block;font:700 40px/1 "Chakra Petch";color:var(--t)}
-</style>
-<section id="postepy"><div class="w">
-<h2>Zapisuj, bo inaczej nie zobaczysz, że idziesz do przodu</h2>
-<p class="mut">Po każdej sesji wpisz rating Premier i wynik z Aim Botz (ile botów na 100 strzałów w głowę). Wpisy zostają tylko w tej przeglądarce.</p>
-<form id="logForm" class="log card">
-<label for="lDate">Data<input id="lDate" type="date"></label>
-<label for="lRating">Rating Premier<input id="lRating" type="number" inputmode="numeric" placeholder="np. 12400"></label>
-<label for="lAim">Aim Botz /100<input id="lAim" type="number" inputmode="numeric" min="0" max="100" placeholder="np. 62"></label>
-<button type="submit">Dodaj wpis</button>
-</form>
-<div class="big" id="stats"></div>
-<div class="tabs" id="metricTabs"></div>
-<div class="chart" id="chart"></div>
-</div></section>
-
-<style>
-#steam{background:var(--ink);color:var(--bg)}
-#steam .card{background:color-mix(in srgb,var(--bg) 8%,var(--ink));color:var(--bg)}
-#steam input{background:var(--ink);color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
-#steam .mut,#steam .small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--ct);color:#fff;text-decoration:none;font-weight:600}
-.steamrow{display:flex;gap:10px;flex-wrap:wrap}.steamrow input{flex:1 1 260px}
-</style>
-<section id="steam"><div class="w">
-<h2>Twój profil Steam</h2>
-<div class="card" id="steamUser" hidden style="margin-bottom:16px"></div>
-<p class="mut" id="steamHint">Zaloguj się przez Steam przyciskiem u góry albo wklej link do swojego profilu lub SteamID64, żeby dostać szybkie linki do statystyk.</p>
-<div class="card" id="steamManual">
-<div class="steamrow"><input id="steamIn" placeholder="https://steamcommunity.com/id/twojnick lub 7656119…" aria-label="Link do profilu Steam"><button id="steamSave">Zapisz</button></div>
-<div class="links" id="steamLinks"></div>
-<p class="small" id="steamMsg"></p>
-</div>
-</div></section>
-
-<style>
-footer{padding:28px 16px;font-size:14px;color:var(--mut)}
+footer{padding:28px 16px;font-size:14px;color:var(--mut);background:var(--bg2)}
 </style>
 <footer><div class="w">Strona fanowska, niezwiązana z Valve. Counter-Strike 2 i Steam są znakami towarowymi Valve Corporation.</div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
-/* Dzisiejszy trening */
-const TASKS=[['Rozgrzewka: Aim Botz, 100 strzałów w głowę',10],['Deathmatch: tylko w głowę',15],['Spray control: AK i M4',10],['Granaty: 5 smoke\'ów na jedną mapę',15],['2–3 mecze Premier lub FACEIT',60],['Analiza: jedna przegrana runda z dema',10]];
-let day=st.get('cs2_day',{date:today(),done:[]});
-if(day.date!==today())day={date:today(),done:[]};
-function drawTasks(){
- $('tasks').innerHTML=TASKS.map((t,i)=>`<label class="task${day.done.includes(i)?' done':''}"><input type="checkbox" data-i="${i}"${day.done.includes(i)?' checked':''}><span>${t[0]}</span><span class="m">${t[1]} min</span></label>`).join('');
- const p=day.done.length/TASKS.length;
- $('ringArc').setAttribute('stroke-dashoffset',264*(1-p));
- $('ringTxt').textContent=Math.round(p*100)+'%';
- const left=TASKS.filter((t,i)=>!day.done.includes(i)).reduce((a,t)=>a+t[1],0);
- $('todayMin').textContent=left?`Zostało ok. ${left} min`:'Trening zrobiony!';
- const s=st.get('cs2_streak',{n:0,last:''});
- $('streak').textContent=s.n?`Passa: ${s.n} ${s.n===1?'dzień':'dni'}`:'';
-}
-$('tasks').addEventListener('change',e=>{
- const i=+e.target.dataset.i;
- day.done=e.target.checked?[...new Set([...day.done,i])]:day.done.filter(x=>x!==i);
- st.set('cs2_day',day);
- if(day.done.length===TASKS.length){
-  const s=st.get('cs2_streak',{n:0,last:''});
-  if(s.last!==today()){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');s.n=s.last===ys?s.n+1:1;s.last=today();st.set('cs2_streak',s)}
- }
- drawTasks();
-});
-drawTasks();
+/* Linki w menu: dodawaj tu kolejne sekcje, np. ['#trening','Trening'] */
+const SECTIONS=[];
+$('links').innerHTML=SECTIONS.map(s=>`<a href="${s[0]}">${s[1]}</a>`).join('');
 
-/* Rangi */
-const RANKS=[['#b0b0b0','0–4 999','Ustawienia, celownik na wysokości głowy, zatrzymywanie się przed strzałem. Graj, ile się da, i nie przejmuj się taktyką.'],['#7fc4e8','5 000–9 999','Spray AK i M4, podstawowe smoke\'i na jednej mapie, nie biegaj sam na środek mapy.'],['#4b69ff','10 000–14 999','Ekonomia (kiedy eco, kiedy pełny zakup), rozstawienie się na obronie, informowanie drużyny.'],['#8847ff','15 000–19 999','Wyjścia z flashem, trade\'y (dobijanie za kolegą), pełny pakiet granatów na 2–3 mapy.'],['#d32ce6','20 000–24 999','Czytanie przeciwnika, rotacje, analiza własnych dem, granie w stałym składzie.'],['#eb4b4b','25 000–29 999','FACEIT na wysokim levelu, turnieje amatorskie, rola w drużynie (entry, support, AWP, IGL).'],['#e4ae39','30 000+','Ligi, scrimy, zgłoszenia do drużyn. Tu liczy się już też kontakt z ludźmi i opinia w scenie.']];
-$('ranks').innerHTML=RANKS.map((r,i)=>`<div class="rank"><div><b>${r[1]}</b><div class="bar" style="background:${r[0]};width:${30+i*11}%"></div></div><div>${r[2]}</div></div>`).join('');
-
-/* Plan */
-const PLAN={'Pon':[['Rozgrzewka aim',20,1],['Deathmatch',25],['Mecze',60],['Demo',15]],'Wt':[['Rozgrzewka aim',20,1],['Granaty: mapa 1',30],['Mecze',70]],'Śr':[['Rozgrzewka aim',20,1],['Spray i ruch',25],['Mecze',60],['Demo',15]],'Czw':[['Rozgrzewka aim',20,1],['Granaty: mapa 2',30],['Mecze',70]],'Pt':[['Rozgrzewka aim',20,1],['Deathmatch',20],['Mecze w składzie',80]],'Sob':[['Rozgrzewka aim',15,1],['Turniej lub dłuższa sesja',120],['Demo',20]],'Nd':[['Odpoczynek',0]]};
-const NOTE={'Nd':'Odpoczynek też jest treningiem: wypoczęta głowa szybciej reaguje. Najwyżej obejrzyj mecz pro i patrz, gdzie stoją gracze.','Sob':'Dzień na dłuższe granie: FACEIT, turniej amatorski albo mecze z drużyną.'};
-let pd='Pon';
-function drawPlan(){
- $('days').innerHTML=Object.keys(PLAN).map(d=>`<button aria-pressed="${d===pd}" data-d="${d}">${d}</button>`).join('');
- const rows=PLAN[pd],max=120;
- $('planRows').innerHTML=rows.map(r=>`<div class="prow"><span>${r[0]}</span><div><div class="b${r[2]?' ct':''}" style="width:${r[1]/max*100}%"></div></div><span>${r[1]} min</span></div>`).join('');
- $('planNote').textContent=NOTE[pd]||`Razem ok. ${rows.reduce((a,r)=>a+r[1],0)} min.`;
-}
-$('days').addEventListener('click',e=>{if(e.target.dataset.d){pd=e.target.dataset.d;drawPlan()}});
-drawPlan();
-
-/* Aim */
-const DRILLS=[['Aim Botz','10 min','Mapa z Warsztatu. Stój w miejscu i zrób 100 strzałów w głowę z AK, potem 100 z M4 i 50 z Deagle. Zapisuj wynik.',['flick','precyzja']],['Deathmatch tylko w głowę','15 min','Na serwerach community z trybem „HS only” albo w zwykłym DM, celując wyłącznie w głowę. Uczy celownika na wysokości głowy.',['crosshair placement']],['Spray control','10 min','Strzelaj w ścianę na swoim serwerze i ucz się wzoru AK i M4. Potem spray na boty z 10–15 metrów.',['recoil']],['Ruch i counter-strafe','10 min','Biegnij w bok, naciśnij przeciwny klawisz, żeby stanąć, i strzel. Strzał w ruchu w CS2 prawie zawsze chybia.',['ruch']],['Prefire i kąty','10 min','Mapy prefire z Warsztatu dla danej mapy: wchodzisz na stały kąt i od razu masz celownik tam, gdzie stoi przeciwnik.',['mapa','pozycje']],['Aim Lab lub Kovaak\'s','opcjonalnie','Dobre jako dodatek przy słabym tracking\'u. Nie zastępuje treningu w CS2, bo ruch i wyczucie broni są inne.',['tracking']]];
-$('drills').innerHTML=DRILLS.map(d=>`<div class="card drill"><h3>${d[0]}<small>${d[1]}</small></h3><p>${d[2]}</p>${d[3].map(t=>`<span class="tag">${t}</span>`).join('')}</div>`).join('');
-
-/* Mapy */
-const MAPS={Mirage:{t:['Smoke na Window, CT i Jungle przy wejściu na A','Flash nad Palace przed wyjściem','Na B: smoke na Short i Market Window'],ct:['Gracz na Short decyduje o rundzie na B','Na A: kolejne smoke\'i z Ramp i Palace kupują czas','Mid i Window: jeden gracz daje informację całej drużynie'],tip:['Zacznij od tej mapy: najprostszy układ','Naucz się 5 smoke\'ów na A i 3 na B','Graj ją, aż znasz każdy kąt z obu stron']},Inferno:{t:['Na B: smoke CT i Coffins, molotov na New Box','Na A: smoke Library i Pit, flash nad Apps','Walka o Banana na początku rundy decyduje o reszcie'],ct:['Molotov i HE na Banana w pierwszych sekundach','Obrońca na B potrzebuje wsparcia z rotacji','Uważaj na lurka z Apartments'],tip:['Mapa granatów: bez nich ani rusz','Najpierw opanuj Banana z obu stron','Ćwicz molotovy, nie tylko smoke\'i']},Dust2:{t:['Long A: smoke na Cross i flash przy wyjściu z Doors','Na B: smoke na drzwi, flash przez Tunnels','Mid do B przez Catwalk (Short) to szybki atak'],ct:['AWP na Long albo Mid daje dużo informacji','Rotacja przez CT Mid jest szybka, ale widoczna','Na B: walcz z bliska, przeciwnik wychodzi z ciasnego tunelu'],tip:['Mapa na aim: dużo prostych pojedynków','Dobra mapa do ćwiczenia AWP','Mniej granatów, więcej pozycji']}};
-let mp='Mirage';
-function drawMap(){
- $('mapTabs').innerHTML=Object.keys(MAPS).map(m=>`<button aria-pressed="${m===mp}" data-m="${m}">${m}</button>`).join('');
- const m=MAPS[mp],L=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
- $('mapBody').innerHTML=`<div class="card"><h3>Atak (TT)</h3>${L(m.t)}</div><div class="card ctc"><h3>Obrona (CT)</h3>${L(m.ct)}</div><div class="card"><h3>Jak się uczyć</h3>${L(m.tip)}</div>`;
-}
-$('mapTabs').addEventListener('click',e=>{if(e.target.dataset.m){mp=e.target.dataset.m;drawMap()}});
-drawMap();
-
-/* Konfig */
-$('copyCfg').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('cfg').textContent);e.target.textContent='Skopiowano'}catch(x){e.target.textContent='Zaznacz i skopiuj ręcznie'}setTimeout(()=>e.target.textContent='Kopiuj',2000)});
-
-/* Czułość */
-function calc(){
- const dpi=+$('dpi').value,s=+$('sens').value,tg=+$('target').value;
- if(dpi>0&&s>0){
-  const e=dpi*s,cm=2.54*360/(dpi*s*0.022);
-  $('edpi').textContent=Math.round(e);$('cm').textContent=cm.toFixed(1);
-  $('mark').style.left=Math.min(100,Math.max(0,(e-200)/1800*100))+'%';
-  $('verdict').textContent=e<600?'Bardzo nisko: świetna precyzja, ale wymaga dużej podkładki i pracy całym ramieniem.':e<=1200?'W zakresie większości zawodowców. Nie zmieniaj, tylko trenuj.':e<=1600?'Trochę szybciej niż u większości pro. Spróbuj zejść o 10–20%, jeśli masz problem z precyzją.':'Bardzo wysoko. Trudno o stabilny aim na dalekie dystanse. Warto obniżyć.';
- }else{$('edpi').textContent='–';$('cm').textContent='–';$('verdict').textContent=''}
- $('targetOut').textContent=tg>0&&dpi>0?`Przy ${dpi} DPI ustaw czułość ${(tg/dpi).toFixed(2)}.`:'';
-}
-['dpi','sens','target'].forEach(i=>$(i).addEventListener('input',calc));
-calc();
-
-/* Postępy */
-let log=st.get('cs2_log',[]);let metric='r';
-$('lDate').value=today();
-function drawLog(){
- const s=[...log].sort((a,b)=>a.d<b.d?-1:1);
- const rs=s.filter(x=>x.r),as=s.filter(x=>x.a!=null&&x.a!=='');
- const best=rs.length?Math.max(...rs.map(x=>x.r)):null;
- const ch=rs.length>1?rs[rs.length-1].r-rs[0].r:null;
- $('stats').innerHTML=s.length?`<div><b>${s.length}</b>wpisów</div>${best?`<div><b>${best}</b>najwyższy rating</div>`:''}${ch!=null?`<div><b>${ch>0?'+':''}${ch}</b>od pierwszego wpisu</div>`:''}${as.length?`<div><b>${Math.round(as.slice(-5).reduce((a,x)=>a+ +x.a,0)/Math.min(5,as.length))}</b>średnia Aim Botz (5 ost.)</div>`:''}`:'<p class="mut">Brak wpisów. Dodaj pierwszy po dzisiejszej sesji.</p>';
- $('metricTabs').innerHTML=s.length?[['r','Rating'],['a','Aim Botz']].map(m=>`<button aria-pressed="${m[0]===metric}" data-k="${m[0]}">${m[1]}</button>`).join(''):'';
- const rows=s.filter(x=>x[metric]!=null&&x[metric]!=='').slice(-14);
- const mx=Math.max(1,...rows.map(x=>+x[metric]));
- $('chart').innerHTML=rows.map(x=>`<div class="crow"><span>${esc(x.d)}</span><div><div class="b" style="width:${+x[metric]/mx*100}%"></div></div><span>${esc(x[metric])} <button class="x" data-id="${esc(x.id)}" aria-label="Usuń wpis">×</button></span></div>`).join('');
-}
-$('logForm').addEventListener('submit',e=>{
- e.preventDefault();
- const r=parseInt($('lRating').value),a=$('lAim').value===''?'':Math.min(100,Math.max(0,parseInt($('lAim').value)));
- if(!r&&a==='')return;
- log.push({id:Date.now()+'',d:$('lDate').value||today(),r:r||null,a});
- st.set('cs2_log',log);$('lRating').value='';$('lAim').value='';drawLog();
-});
-$('metricTabs').addEventListener('click',e=>{if(e.target.dataset.k){metric=e.target.dataset.k;drawLog()}});
-$('chart').addEventListener('click',e=>{const id=e.target.dataset.id;if(id){log=log.filter(x=>x.id!==id);st.set('cs2_log',log);drawLog()}});
-drawLog();
-
-/* Steam */
-function steamLinks(v){
- const box=$('steamLinks'),msg=$('steamMsg');box.innerHTML='';msg.textContent='';
- if(!v)return;
- let id=null,url=null;
- const m64=v.match(/(7656119\d{10})/),mv=v.match(/steamcommunity\.com\/id\/([A-Za-z0-9_-]+)/);
- if(m64){id=m64[1];url='https://steamcommunity.com/profiles/'+id}
- else if(mv){url='https://steamcommunity.com/id/'+mv[1]}
- else{msg.textContent='Nie rozpoznaję tego. Wklej link do profilu albo 17-cyfrowy SteamID64.';return}
- const L=[['Profil Steam',url]];
- if(id){L.push(['Leetify','https://leetify.com/app/profile/'+id],['csstats.gg','https://csstats.gg/player/'+id],['FACEIT Finder','https://faceitfinder.com/profile/'+id])}
- box.innerHTML=L.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
- if(!id)msg.textContent='Linki do statystyk działają po SteamID64. Znajdziesz go np. w adresie profilu po wejściu z menu Steam, albo na stronach typu steamid.io.';
-}
-const sv=st.get('cs2_steam','');$('steamIn').value=sv;steamLinks(sv);
-$('steamSave').addEventListener('click',()=>{const v=$('steamIn').value.trim();st.set('cs2_steam',v);steamLinks(v)});
-
-/* Logowanie przez Steam (działa na hostingu z folderem /api, np. Vercel) */
-const STEAM_ICON='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="15" cy="9" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8.5" cy="15.5" r="2" fill="#fff"/></svg>';
-function showLogin(){$('auth').innerHTML=`<a class="login" href="/api/auth/steam">${STEAM_ICON}Zaloguj przez Steam</a>`}
+/* Logowanie przez Steam (serwer w folderze /api) */
+const ICON='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="15" cy="9" r="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="8.5" cy="15.5" r="2" fill="#fff"/></svg>';
+const showLogin=()=>{$('auth').innerHTML=`<a class="login" href="/api/auth/steam">${ICON}Zaloguj przez Steam</a>`};
 fetch('/api/me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(u=>{
  if(!u){showLogin();return}
  $('auth').innerHTML=`${u.avatar?`<img class="av" src="${esc(u.avatar)}" alt="">`:''}<b style="font-size:15px;margin:0">${esc(u.name)}</b><a href="/api/logout" style="font-size:14px">Wyloguj</a>`;
- $('steamUser').hidden=false;
- $('steamUser').innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${u.avatar?`<img src="${esc(u.avatar)}" alt="" style="width:72px;height:72px;border-radius:10px">`:''}<div><h3 style="margin:0">${esc(u.name)}</h3><div class="small">SteamID64: ${esc(u.steamid)}</div></div></div>`;
- $('steamManual').hidden=true;$('steamHint').hidden=true;
- $('steamUser').insertAdjacentHTML('beforeend','<div class="links" id="steamLinks2"></div>');
- const box=$('steamLinks');steamLinks(u.steamid);$('steamLinks2').innerHTML=box.innerHTML;
 }).catch(showLogin);
-if(location.search.includes('login=blad'))$('steamMsg').textContent='Logowanie przez Steam nie powiodło się. Spróbuj jeszcze raz.';
-
-/* Filmy z pliku videos.json */
-const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null};
-fetch('videos.json').then(r=>r.ok?r.json():[]).then(list=>{
- const v=(Array.isArray(list)?list:[]).map(x=>({t:x.tytul||'',id:ytId(x.youtube||'')})).filter(x=>x.id);
- $('vids').innerHTML=v.length?v.map(x=>`<div class="vid"><button class="fr" data-id="${x.id}" aria-label="Odtwórz: ${esc(x.t)}"><img src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p>${esc(x.t)}</p></div>`).join(''):'<p class="mut">Nie ma jeszcze filmów.</p>';
-}).catch(()=>{$('vids').innerHTML='<p class="mut">Filmy pojawią się, gdy strona będzie na hostingu.</p>'});
-$('vids').addEventListener('click',e=>{const b=e.target.closest('.fr');if(b)b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Film"></iframe>`});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#dpi,#sens,#target,#lRating,#lAim').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
