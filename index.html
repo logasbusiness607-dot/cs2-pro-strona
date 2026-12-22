@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Droga do pro w CS2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Lilita One";font-display:swap;src:url(fonts/lilita-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Lilita One";font-display:swap;src:url(fonts/lilita-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--night:#17140f;--night2:#221d16;--sand:#ecdcb9;--sand2:#e2cfa6;--ink:#1d1a14;--mut:#b8a988;--ct:#5b86e5;--t:#f08a3c;--tape:#f2c230}
 html{overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
@@ -43,8 +45,10 @@ nav .w{display:flex;gap:6px;align-items:center;padding:8px 16px;min-height:62px}
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 60%,#3a2a18 0%,var(--night) 62%)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:24px;padding:0 16px;min-height:min(78vh,680px)}
 .copy{align-self:center;padding:56px 0}
-.hero h1{font:400 clamp(64px,11vw,148px)/.9 Anton,Impact,sans-serif;color:var(--sand);letter-spacing:.5px}
-.hero h1 em{font-style:normal;color:var(--t);display:block}
+.hero h1{font:400 clamp(60px,9.4vw,132px)/.95 "Lilita One",system-ui,sans-serif;letter-spacing:1px;display:grid;justify-items:start}
+.hero h1 span{display:inline-block;background:linear-gradient(180deg,#fff7e6 0%,#f1e2c0 42%,#cdb27c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em .08em;filter:drop-shadow(0 3px 0 #8a6a3a) drop-shadow(0 4px 0 #4a3418) drop-shadow(0 16px 18px rgba(0,0,0,.6));transform:rotate(-2.5deg);transform-origin:left bottom;animation:floaty 5s ease-in-out infinite}
+.hero h1 .l2{background-image:linear-gradient(180deg,#ffd29a 0%,#f5953f 45%,#c55b17 100%);filter:drop-shadow(0 3px 0 #9a4310) drop-shadow(0 4px 0 #4f1f06) drop-shadow(0 16px 18px rgba(0,0,0,.6));transform:rotate(1.5deg);margin-top:-.16em;animation-delay:-2.5s}
+@keyframes floaty{50%{translate:0 -5px}}
 .lead{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:24px 0 30px;color:#d8c8a6}
 .lead b{color:var(--sand)}
 .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -81,7 +85,7 @@ nav .w{display:flex;gap:6px;align-items:center;padding:8px 16px;min-height:62px}
 </style>
 <section class="hero"><div class="w">
 <div class="copy">
-<h1>Skok<em>na rangę</em></h1>
+<h1><span class="l1">Skok</span><span class="l2">na rangę</span></h1>
 <p class="lead">Plan jest prosty: <b>celownik na wysokości głowy</b>, <b>smoke'i z pamięci</b> i <b>zero tiltu</b>. Reszta to grind, ale przynajmniej z głową.</p>
 <div class="cta" id="cta"></div>
 </div>
