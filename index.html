@@ -184,7 +184,7 @@ main{flex:1}
 </div>
 </div></section>
 </main>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="inner"><div class="bar"><b id="mTitle"></b><button class="x" id="mClose" aria-label="Zamknij">✕</button></div><div class="vid" id="mVid"></div><p class="src" id="mSrc"></p></div></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="inner"><div class="bar"><b id="mTitle"></b><span style="display:flex;gap:8px"><button class="x" id="mAgain" style="font-size:15px;padding:0 14px">↺ Jeszcze raz</button><button class="x" id="mClose" aria-label="Zamknij">✕</button></span></div><div class="vid" id="mVid"></div><p class="src" id="mSrc"></p></div></div>
 
 <style>
 footer{padding:28px 16px;font-size:14px;color:#8a7e66;border-top:1px solid #2e281f}
@@ -222,7 +222,7 @@ if(!calm&&matchMedia('(pointer:fine)').matches){
 const K={smoke:'Smoke',flash:'Flash',molo:'Molotov',he:'HE'};
 const MAPS=[
  {id:'mirage',n:'Mirage',c:'linear-gradient(135deg,#d9a35a,#8a5a2b)',lead:'Najlepsza mapa na start. Prosty układ i granaty, które przydają się w każdym meczu.',
-  t:[['smoke','Window','Zasłania snajpera w oknie na midzie, dzięki czemu przejdziesz przez środek.',{x:42.5,y:42,yt:'H3NktBWFUsE',s:17}],['smoke','CT','Przy wejściu na A odcina obrońców, którzy biegną z CT.'],['smoke','Jungle','Drugi smoke przy ataku na A. Bez niego dostaniesz kulkę z boku.'],['flash','Palace','Rzuć nad wyjście z Palace, zanim kolega wyskoczy na bombsite.'],['smoke','Short','Na B odcina gracza na Short, który widzi całe wejście z Apartments.'],['smoke','Market Window','Zasłania okno, z którego CT pilnują B.']],
+  t:[['smoke','Window','Zasłania snajpera w oknie na midzie, dzięki czemu przejdziesz przez środek.',{x:42.5,y:42,yt:'UK0s3IzI2f0',s:52,e:68}],['smoke','CT','Przy wejściu na A odcina obrońców, którzy biegną z CT.'],['smoke','Jungle','Drugi smoke przy ataku na A. Bez niego dostaniesz kulkę z boku.'],['flash','Palace','Rzuć nad wyjście z Palace, zanim kolega wyskoczy na bombsite.'],['smoke','Short','Na B odcina gracza na Short, który widzi całe wejście z Apartments.'],['smoke','Market Window','Zasłania okno, z którego CT pilnują B.']],
   ct:[['smoke','Top Mid','Spowalnia TT, którzy chcą szybko przejąć mid.'],['molo','Wyjście z Apartments','Na B kupuje kilka sekund na rotację drużyny.'],['he','Palace','Wcześnie w rundzie zbija HP tym, którzy czekają w Palace.']],
   tip:'Zacznij od pięciu smoke\'ów na A. Gdy wejdą Ci w pamięć mięśniową, dopiero wtedy B.'},
  {id:'inferno',n:'Inferno',c:'linear-gradient(135deg,#c8643a,#6e2c1a)',lead:'Mapa granatów. Bez molotovów i smoke\'ów nie przejdziesz przez ciasne przejścia.',
@@ -242,17 +242,19 @@ function drawPins(){
  const t=$('top');if(!t.querySelector('img'))return;t.querySelectorAll('.pin').forEach(p=>p.remove());
  gm[gs].forEach((x,i)=>{const d=x[3];if(!d||d.x==null)return;const b=document.createElement('button');b.className='pin';b.style.left=d.x+'%';b.style.top=d.y+'%';b.dataset.i=i;b.setAttribute('aria-label',`${K[x[0]]} ${x[1]}: zobacz, jak rzucić`);b.innerHTML=`<span>${x[1]}</span>`;t.append(b)});
 }
+let curVid=null;
 function openVid(i){
  const x=gm[gs][i],d=x[3];if(!d||!d.yt)return;
  $('mTitle').textContent=`${gm.n}: ${K[x[0]]} ${x[1]}`;
- $('mVid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.yt}?start=${d.s||0}&autoplay=1&rel=0" title="Jak rzucić: ${x[1]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
- $('mSrc').innerHTML=`Film z YouTube. <a href="https://www.youtube.com/watch?v=${d.yt}&t=${d.s||0}s" target="_blank" rel="noopener">Otwórz na YouTube</a>`;
+ curVid=i;$('mVid').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.yt}?start=${d.s||0}${d.e?'&end='+d.e:''}&autoplay=1&rel=0&playsinline=1" title="Jak rzucić: ${x[1]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+ $('mSrc').innerHTML=`Fragment filmu z YouTube, autor: NartOutHere. <a href="https://www.youtube.com/watch?v=${d.yt}&t=${d.s||0}s" target="_blank" rel="noopener">Otwórz na YouTube</a>`;
  $('modal').hidden=false;$('mClose').focus();
 }
 function closeVid(){$('modal').hidden=true;$('mVid').innerHTML=''}
 $('top').addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)openVid(+b.dataset.i)});
 $('nades').addEventListener('click',e=>{const b=e.target.closest('.watch');if(b)openVid(+b.dataset.i)});
 $('mClose').addEventListener('click',closeVid);
+$('mAgain').addEventListener('click',()=>{if(curVid!=null)openVid(curVid)});
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeVid()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeVid()});
 
