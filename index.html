@@ -46,7 +46,6 @@ nav .w{display:flex;gap:6px;align-items:center;padding:8px 16px;min-height:62px}
 <style>
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 60%,#3a2a18 0%,var(--night) 62%)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:24px;padding:0 16px;min-height:min(78vh,680px)}
-.copy{align-self:center;padding:56px 0}
 .hero h1{font:400 clamp(60px,9.4vw,132px)/.95 "Lilita One",system-ui,sans-serif;letter-spacing:1px;display:grid;justify-items:start}
 .hero h1 span{display:inline-block;background:linear-gradient(180deg,#fff7e6 0%,#f1e2c0 42%,#cdb27c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em .08em;filter:drop-shadow(0 3px 0 #8a6a3a) drop-shadow(0 4px 0 #4a3418) drop-shadow(0 16px 18px rgba(0,0,0,.6));transform:rotate(-2.5deg);transform-origin:left bottom;animation:floaty 5s ease-in-out infinite}
 .hero h1 .l2{background-image:linear-gradient(180deg,#ffd29a 0%,#f5953f 45%,#c55b17 100%);filter:drop-shadow(0 3px 0 #9a4310) drop-shadow(0 4px 0 #4f1f06) drop-shadow(0 16px 18px rgba(0,0,0,.6));transform:rotate(1.5deg);margin-top:-.16em;animation-delay:-2.5s}
@@ -120,77 +119,10 @@ main{flex:1}
 .box{background:var(--night2);border:1px solid #352d22;border-radius:18px;padding:22px}
 .box h3{font:700 22px "Chakra Petch",sans-serif;margin-bottom:6px}
 .box .hint{color:var(--mut);font-size:15px;margin:0 0 12px}
-.tr-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
-@media(max-width:900px){.tr-top{grid-template-columns:1fr}}
-.daily-head{display:flex;gap:18px;align-items:center;margin-bottom:8px}
-.ring{width:96px;height:96px;flex:none}
-.ring text{font:400 26px "Lilita One",sans-serif;fill:var(--sand)}
-.streak{display:inline-block;margin-top:6px;background:#3a2a18;color:var(--t);font-weight:700;font-size:14px;padding:3px 10px;border-radius:20px}
-.task{display:flex;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid #352d22;cursor:pointer;font-weight:500}
-.task input{width:24px;height:24px;accent-color:var(--t);flex:none;margin:0}
-.task .m{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
-.task.done span:first-of-type{text-decoration:line-through;color:#7d7260}
-.drills{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.drill{background:#2a241b;border-radius:14px;padding:16px;border-left:4px solid var(--t)}
-.drill.ct{border-left-color:var(--ct)}
-.drill b{display:flex;justify-content:space-between;gap:8px;font:700 18px "Chakra Petch",sans-serif}
-.drill b small{font:600 13px Barlow,sans-serif;color:var(--tape);white-space:nowrap}
-.drill p{margin:6px 0 0;font-size:15px;color:#d8c8a6}
-.days{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
-.days button{min-height:44px;min-width:56px;border-radius:10px;border:2px solid #4a3f30;background:transparent;color:var(--sand);font:700 15px Barlow,sans-serif;cursor:pointer}
-.days button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:var(--ink)}
-.prow{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:7px 0;font-size:15px}
-.prow .bar{height:24px;border-radius:6px;background:var(--t);transition:width .4s}
-.prow .bar.ct{background:var(--ct)}
-.prow span:last-child{text-align:right;font-weight:700}
-@media(max-width:560px){.prow{grid-template-columns:100px minmax(0,1fr) 52px}}
-.daynote{color:var(--mut);margin:10px 0 0;font-size:15px}
-.cfg-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.copy{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--sand);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
-pre{background:#100e0a;color:#e9dcc0;padding:16px;border-radius:12px;font-size:13.5px;line-height:1.7;overflow-x:auto;margin:12px 0 10px;white-space:pre-wrap;word-break:break-word}
-code{background:#100e0a;padding:2px 6px;border-radius:5px;font-size:14px}
 </style>
 <main>
-<section class="sec" id="trening"><div class="w">
-<div>
-<h2 class="puffy">Trening</h2>
-<p class="sub">Codziennie godzinka z głową daje więcej niż sobotni maraton do 4 rano. Odhaczaj, co zrobione, a reszta przyjdzie sama.</p>
-</div>
-
-<div class="tr-top">
-<div class="box">
-<div class="daily-head">
-<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#3a3126" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--t)" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .5s"/><text id="pct" x="50" y="59" text-anchor="middle">0%</text></svg>
-<div><h3 style="margin:0">Dzisiejsza rozgrzewka</h3><div class="hint" id="left" style="margin:2px 0 0"></div><span class="streak" id="streak" hidden></span></div>
-</div>
-<div id="tasks"></div>
-<p class="hint" style="margin:12px 0 0">Lista czyści się o północy. Zrób wszystko, a passa rośnie.</p>
-</div>
-
-<div class="box">
-<h3>Ćwiczenia</h3>
-<p class="hint">Krótko, konkretnie, bez kombinowania.</p>
-<div class="drills" id="drills"></div>
-</div>
-</div>
-
-<div class="box">
-<h3>Plan na tydzień</h3>
-<p class="hint">Rozgrzewka codziennie, reszta się zmienia. Wybierz dzień.</p>
-<div class="days" id="days"></div>
-<div id="plan"></div>
-<p class="daynote" id="daynote"></p>
-</div>
-
-<div class="box">
-<div class="cfg-head"><h3 style="margin:0">Twój serwer do treningu</h3><button class="copy" id="copyCfg">Kopiuj konfig</button></div>
-<p class="hint" style="margin-top:8px">Odpal mapę z botami, otwórz konsolę (ustawienia gry → włącz konsolę deweloperską, potem klawisz <code>~</code>) i wklej całość. Kasa bez limitu, amunicja bez końca, a tor lotu granatu widać od razu.</p>
-<pre id="cfg">sv_cheats 1; mp_limitteams 0; mp_autoteambalance 0; mp_roundtime_defuse 60; mp_roundtime 60; mp_freezetime 0; mp_buytime 9999; mp_buy_anywhere 1; mp_startmoney 60000; mp_maxmoney 60000; sv_infinite_ammo 1; ammo_grenade_limit_total 5; sv_grenade_trajectory_prac_pipreview 1; sv_showimpacts 1; bot_kick; mp_warmup_end; mp_restartgame 1</pre>
-<p class="hint" style="margin:0">Dwa bindy, które oszczędzą Ci masę czasu: <code>bind "n" "noclip"</code> do latania po mapie i <code>bind "b" "sv_rethrow_last_grenade"</code> do powtórki ostatniego granatu.</p>
-</div>
-</div></section>
 <style>
-#granaty{background:#1b1712;border-top:1px solid #2e281f}
+.gh{font:400 clamp(30px,4vw,42px)/1 "Lilita One",sans-serif;color:var(--t);margin:8px 0 -8px}
 .maps{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
 .map{position:relative;min-height:110px;border:0;border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:#fff;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
 .map::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px)}
@@ -219,11 +151,12 @@ code{background:#100e0a;padding:2px 6px;border-radius:5px;font-size:14px}
 .nade span{color:#cbbd9f;font-size:15px}
 .tip{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#2a241b;color:#d8c8a6;font-size:15px}
 </style>
-<section class="sec" id="granaty"><div class="w">
+<section class="sec" id="trening"><div class="w">
 <div>
-<h2 class="puffy">Granaty</h2>
-<p class="sub">Jeden dobry smoke potrafi wygrać rundę. Wybierz mapę i ucz się po kolei, zamiast zapamiętywać wszystko naraz.</p>
+<h2 class="puffy">Trening</h2>
+<p class="sub">Zaczynamy od granatów. Jeden dobry smoke potrafi wygrać rundę, więc wybierz mapę i ucz się po kolei, zamiast zapamiętywać wszystko naraz.</p>
 </div>
+<h3 class="gh">Granaty</h3>
 <div class="maps" id="maps"></div>
 <div class="gpanel" id="gpanel">
 <div class="top" id="top"></div>
@@ -249,7 +182,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* Menu: kolejne sekcje dopisuj tutaj, np. ['#trening','Trening'] */
-const SECTIONS=[['#trening','Trening'],['#granaty','Granaty']];
+const SECTIONS=[['#trening','Trening']];
 $('links').innerHTML=SECTIONS.map(s=>`<a href="${s[0]}">${s[1]}</a>`).join('');
 
 /* Taśma */
@@ -269,44 +202,6 @@ if(!calm&&matchMedia('(pointer:fine)').matches){
  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('par').style.translate=`${x*16}px ${y*10}px`;$('sun').style.translate=`${x*-24}px ${y*-14}px`});
  hero.addEventListener('mouseleave',()=>{$('par').style.translate='';$('sun').style.translate=''});
 }
-
-/* TRENING */
-const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const today=()=>dstr(new Date());
-const TASKS=[['Aim Botz: 100 strzałów w głowę',10],['Deathmatch tylko na HS',15],['Spray AK i M4 na ścianę',10],['5 smoke\'ów na jedną mapę',15],['2 mecze Premier albo FACEIT',60],['Jedna przegrana runda z dema',10]];
-let day=st.get('cs2_day',{date:today(),done:[]});if(day.date!==today())day={date:today(),done:[]};
-function drawTasks(){
- $('tasks').innerHTML=TASKS.map((t,i)=>`<label class="task${day.done.includes(i)?' done':''}"><input type="checkbox" data-i="${i}"${day.done.includes(i)?' checked':''}><span>${t[0]}</span><span class="m">${t[1]} min</span></label>`).join('');
- const p=day.done.length/TASKS.length;$('arc').setAttribute('stroke-dashoffset',264*(1-p));$('pct').textContent=Math.round(p*100)+'%';
- const left=TASKS.filter((t,i)=>!day.done.includes(i)).reduce((a,t)=>a+t[1],0);
- $('left').textContent=left?`Zostało ok. ${left} min`:'Zrobione. Szacunek.';
- const s=st.get('cs2_streak',{n:0,last:''});const y=new Date();y.setDate(y.getDate()-1);
- const alive=s.last===today()||s.last===dstr(y);
- $('streak').hidden=!(s.n&&alive);$('streak').textContent=`Passa: ${s.n} ${s.n===1?'dzień':'dni'} z rzędu`;
-}
-$('tasks').addEventListener('change',e=>{
- const i=+e.target.dataset.i;day.done=e.target.checked?[...new Set([...day.done,i])]:day.done.filter(x=>x!==i);st.set('cs2_day',day);
- if(day.done.length===TASKS.length){const s=st.get('cs2_streak',{n:0,last:''});if(s.last!==today()){const y=new Date();y.setDate(y.getDate()-1);s.n=s.last===dstr(y)?s.n+1:1;s.last=today();st.set('cs2_streak',s)}}
- drawTasks();
-});
-drawTasks();
-
-const DRILLS=[['Aim Botz','10 min','Stań w miejscu, 100 strzałów w głowę z AK, potem 100 z M4. Zapisz wynik i bij go jutro.'],['HS-only deathmatch','15 min','Serwery community z trybem tylko na głowę. Uczy trzymania celownika tam, gdzie trzeba.'],['Spray na ścianę','10 min','Na swoim serwerze wzór AK i M4 na ścianie, potem to samo na botach z 10–15 metrów.',1],['Counter-strafe','10 min','Biegniesz w bok, wciskasz przeciwny klawisz, stoisz, strzelasz. W biegu w CS2 nie trafisz nic.',1],['Prefire','10 min','Mapy prefire z Warsztatu: wchodzisz na kąt z celownikiem już tam, gdzie zwykle ktoś stoi.'],['Demo jednej rundy','10 min','Przegrana runda, zwolnione tempo, pytanie: gdzie stałem źle? Jedna lekcja na dzień wystarczy.',1]];
-$('drills').innerHTML=DRILLS.map(d=>`<div class="drill${d[3]?' ct':''}"><b>${d[0]}<small>${d[1]}</small></b><p>${d[2]}</p></div>`).join('');
-
-const PLAN={Pon:[['Rozgrzewka',20,1],['Deathmatch',25],['Mecze',60],['Demo',15]],Wt:[['Rozgrzewka',20,1],['Granaty: mapa 1',30],['Mecze',70]],'Śr':[['Rozgrzewka',20,1],['Spray i ruch',25],['Mecze',60],['Demo',15]],Czw:[['Rozgrzewka',20,1],['Granaty: mapa 2',30],['Mecze',70]],Pt:[['Rozgrzewka',20,1],['Deathmatch',20],['Mecze w składzie',80]],Sob:[['Rozgrzewka',15,1],['Turniej albo długa sesja',120],['Demo',20]],Nd:[['Wolne',0]]};
-const NOTE={Nd:'Wolne. Odpocznij, najwyżej obejrzyj mecz pro i patrz, gdzie stoją gracze.',Sob:'Dzień na dłuższe granie: turniej, FACEIT albo mecze z ekipą.'};
-const DN=['Nd','Pon','Wt','Śr','Czw','Pt','Sob'];let pd=DN[new Date().getDay()];
-function drawPlan(){
- $('days').innerHTML=Object.keys(PLAN).map(d=>`<button aria-pressed="${d===pd}" data-d="${d}">${d}</button>`).join('');
- const r=PLAN[pd];$('plan').innerHTML=r.map(x=>`<div class="prow"><span>${x[0]}</span><div><div class="bar${x[2]?' ct':''}" style="width:${x[1]/120*100}%"></div></div><span>${x[1]} min</span></div>`).join('');
- $('daynote').textContent=NOTE[pd]||`Razem ok. ${r.reduce((a,x)=>a+x[1],0)} min.`;
-}
-$('days').addEventListener('click',e=>{if(e.target.dataset.d){pd=e.target.dataset.d;drawPlan()}});
-drawPlan();
-
-$('copyCfg').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('cfg').textContent);e.target.textContent='Skopiowane!'}catch(x){e.target.textContent='Zaznacz i skopiuj ręcznie'}setTimeout(()=>e.target.textContent='Kopiuj konfig',2000)});
 
 /* GRANATY */
 const K={smoke:'Smoke',flash:'Flash',molo:'Molotov',he:'HE'};
