@@ -18,7 +18,7 @@ h1,h2,h3{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--tape);outline-offset:3px}
 [hidden]{display:none!important}
-@media(max-width:480px){.steam .tx{display:none}.steam{padding:0 12px}}
+@media(max-width:480px){nav .steam .tx{display:none}nav .steam{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -189,6 +189,53 @@ code{background:#100e0a;padding:2px 6px;border-radius:5px;font-size:14px}
 <p class="hint" style="margin:0">Dwa bindy, które oszczędzą Ci masę czasu: <code>bind "n" "noclip"</code> do latania po mapie i <code>bind "b" "sv_rethrow_last_grenade"</code> do powtórki ostatniego granatu.</p>
 </div>
 </div></section>
+<style>
+#granaty{background:#1b1712;border-top:1px solid #2e281f}
+.maps{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.map{position:relative;min-height:110px;border:0;border-radius:16px;padding:14px;text-align:left;cursor:pointer;color:#fff;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.map::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px)}
+.map:hover{transform:translateY(-3px)}
+.map[aria-pressed=true]{outline:3px solid var(--sand);outline-offset:3px}
+.map b{position:relative;font:400 30px/1 "Lilita One",sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.map small{position:relative;font-size:13px;font-weight:600;opacity:.85}
+.map:disabled{cursor:default;filter:grayscale(.7) brightness(.6)}
+.map:disabled:hover{transform:none}
+.gpanel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.gpanel{grid-template-columns:1fr}}
+.top{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0f1a22}
+.top img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(rgba(91,134,229,.12) 1px,transparent 1px) 0 0/8.33% 8.33%,linear-gradient(90deg,rgba(91,134,229,.12) 1px,transparent 1px) 0 0/8.33% 8.33%,radial-gradient(circle at 50% 50%,#16303f,#0b141b 75%)}
+.ph b{display:block;font:400 clamp(40px,7vw,72px)/1 "Lilita One",sans-serif;color:#cfe0ff;opacity:.9}
+.ph span{color:#8fa7c9;font-size:15px}
+.compass{position:absolute;top:14px;right:16px;font:700 14px "Chakra Petch",sans-serif;color:#8fa7c9}
+.sides{display:flex;gap:8px;margin:2px 0 14px}
+.sides button{flex:1;min-height:44px;border-radius:10px;border:2px solid #4a3f30;background:transparent;color:var(--sand);font:700 15px Barlow,sans-serif;cursor:pointer}
+.sides button[aria-pressed=true][data-s=t]{background:var(--t);border-color:var(--t);color:var(--ink)}
+.sides button[aria-pressed=true][data-s=ct]{background:var(--ct);border-color:var(--ct);color:#fff}
+.nade{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid #352d22}
+.nade .k{grid-row:span 2;align-self:start;font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.k.n-smoke{background:#cfc6b6;color:#1d1a14}.k.n-flash{background:#f2e15c;color:#1d1a14}.k.n-molo{background:#e8562a;color:#fff}.k.n-he{background:#6c9a3c;color:#fff}
+.nade b{font-weight:700}
+.nade span{color:#cbbd9f;font-size:15px}
+.tip{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#2a241b;color:#d8c8a6;font-size:15px}
+</style>
+<section class="sec" id="granaty"><div class="w">
+<div>
+<h2 class="puffy">Granaty</h2>
+<p class="sub">Jeden dobry smoke potrafi wygrać rundę. Wybierz mapę i ucz się po kolei, zamiast zapamiętywać wszystko naraz.</p>
+</div>
+<div class="maps" id="maps"></div>
+<div class="gpanel" id="gpanel">
+<div class="top" id="top"></div>
+<div class="box">
+<h3 id="mapName"></h3>
+<p class="hint" id="mapLead"></p>
+<div class="sides" id="sides"><button data-s="t" aria-pressed="true">Atak (TT)</button><button data-s="ct" aria-pressed="false">Obrona (CT)</button></div>
+<div id="nades"></div>
+<p class="tip" id="mapTip"></p>
+</div>
+</div>
+</div></section>
 </main>
 
 <style>
@@ -202,7 +249,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* Menu: kolejne sekcje dopisuj tutaj, np. ['#trening','Trening'] */
-const SECTIONS=[['#trening','Trening']];
+const SECTIONS=[['#trening','Trening'],['#granaty','Granaty']];
 $('links').innerHTML=SECTIONS.map(s=>`<a href="${s[0]}">${s[1]}</a>`).join('');
 
 /* Taśma */
@@ -260,6 +307,42 @@ $('days').addEventListener('click',e=>{if(e.target.dataset.d){pd=e.target.datase
 drawPlan();
 
 $('copyCfg').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('cfg').textContent);e.target.textContent='Skopiowane!'}catch(x){e.target.textContent='Zaznacz i skopiuj ręcznie'}setTimeout(()=>e.target.textContent='Kopiuj konfig',2000)});
+
+/* GRANATY */
+const K={smoke:'Smoke',flash:'Flash',molo:'Molotov',he:'HE'};
+const MAPS=[
+ {id:'mirage',n:'Mirage',c:'linear-gradient(135deg,#d9a35a,#8a5a2b)',lead:'Najlepsza mapa na start. Prosty układ i granaty, które przydają się w każdym meczu.',
+  t:[['smoke','Window','Zasłania snajpera w oknie na midzie, dzięki czemu przejdziesz przez środek.'],['smoke','CT','Przy wejściu na A odcina obrońców, którzy biegną z CT.'],['smoke','Jungle','Drugi smoke przy ataku na A. Bez niego dostaniesz kulkę z boku.'],['flash','Palace','Rzuć nad wyjście z Palace, zanim kolega wyskoczy na bombsite.'],['smoke','Short','Na B odcina gracza na Short, który widzi całe wejście z Apartments.'],['smoke','Market Window','Zasłania okno, z którego CT pilnują B.']],
+  ct:[['smoke','Top Mid','Spowalnia TT, którzy chcą szybko przejąć mid.'],['molo','Wyjście z Apartments','Na B kupuje kilka sekund na rotację drużyny.'],['he','Palace','Wcześnie w rundzie zbija HP tym, którzy czekają w Palace.']],
+  tip:'Zacznij od pięciu smoke\'ów na A. Gdy wejdą Ci w pamięć mięśniową, dopiero wtedy B.'},
+ {id:'inferno',n:'Inferno',c:'linear-gradient(135deg,#c8643a,#6e2c1a)',lead:'Mapa granatów. Bez molotovów i smoke\'ów nie przejdziesz przez ciasne przejścia.',
+  t:[['smoke','CT (B)','Przy wejściu na B odcina obrońców z CT.'],['smoke','Coffins','Zasłania gracza na Coffins, który pilnuje bombsite B.'],['molo','New Box','Wypala obrońcę schowanego za skrzynią na B.'],['flash','Banana','Rzuć nad Bananę, zanim zaczniesz wychodzić do przodu.'],['smoke','Library','Przy ataku na A zasłania obrońcę z Library.'],['molo','Pit','Wypala gracza na Pit, który widzi całe wejście na A.']],
+  ct:[['molo','Banana','Na sam początek rundy spowalnia szybki rush na B.'],['he','Banana','Razem z molotovem zbija HP tym, którzy idą Bananą.'],['smoke','Banana','Kupuje czas, gdy TT naciskają na B, a drużyna jeszcze nie dobiegła.']],
+  tip:'Walka o Bananę na początku rundy decyduje o połowie meczu. Tu ćwicz najpierw.'},
+ {id:'dust2',n:'Dust2',c:'linear-gradient(135deg,#e2c15a,#8b6a24)',lead:'Klasyk z prostymi liniami strzału. Granatów mniej, ale każdy musi wejść idealnie.',
+  t:[['smoke','Cross','Na Long A zasłania przejście, przez które CT widzą wyjście z Doors.'],['flash','Long Doors','Rzuć za róg, zanim wyskoczysz z Doors na Long.'],['smoke','Xbox','Na midzie pozwala bezpiecznie przejść z Mid na Catwalk.'],['smoke','B Doors','Na B odcina obrońców, którzy rotują przez drzwi.'],['smoke','B Window','Zasłania okno nad bombsite B.'],['flash','Tunnels','Rzuć nad wyjście z Tunnels przy wejściu na B.']],
+  ct:[['molo','Upper Tunnels','Na B zatrzymuje rush z Tunnels na kilka sekund.'],['flash','Tunnels','Rzucony z bombsite B oślepia tych, którzy wychodzą z tunelu.']],
+  tip:'Na Dust2 granaty są dodatkiem do celowania. Naucz się czterech smoke\'ów i skup się na aimie.'},
+ {id:'nuke',n:'Nuke',c:'linear-gradient(135deg,#4aa3a0,#1d4a52)',soon:1},
+ {id:'ancient',n:'Ancient',c:'linear-gradient(135deg,#6f9a52,#2c4a24)',soon:1},
+ {id:'anubis',n:'Anubis',c:'linear-gradient(135deg,#d6b46a,#2f5b8a)',soon:1}
+];
+let gm=MAPS[0],gs='t';
+function drawMaps(){
+ $('maps').innerHTML=MAPS.map(m=>`<button class="map" style="--bg:${m.c}" data-m="${m.id}" aria-pressed="${m===gm}"${m.soon?' disabled':''}><b>${m.n}</b><small>${m.soon?'Wkrótce':m.t.length+m.ct.length+' granatów'}</small></button>`).join('');
+}
+function drawTop(){
+ $('top').innerHTML=`<div class="ph"><div><b>${gm.n}</b><span>Widok z góry tej mapy pojawi się tutaj</span></div><span class="compass">N ↑</span></div>`;
+ const img=new Image();img.alt=`${gm.n}: widok mapy z góry`;img.onload=()=>{$('top').innerHTML='';$('top').append(img)};img.src=`img/maps/${gm.id}.png`;
+}
+function drawNades(){
+ $('sides').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===gs));
+ $('nades').innerHTML=gm[gs].map(x=>`<div class="nade"><span class="k n-${x[0]}">${K[x[0]]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+}
+function drawMap(){drawMaps();drawTop();$('mapName').textContent=gm.n;$('mapLead').textContent=gm.lead;$('mapTip').textContent=gm.tip;drawNades()}
+$('maps').addEventListener('click',e=>{const b=e.target.closest('.map');if(!b||b.disabled)return;gm=MAPS.find(m=>m.id===b.dataset.m);drawMap();if(innerWidth<900)$('gpanel').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})});
+$('sides').addEventListener('click',e=>{if(e.target.dataset.s){gs=e.target.dataset.s;drawNades()}});
+drawMap();
 
 /* Logowanie przez Steam */
 const ICON='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="15.5" r="2" fill="currentColor"/></svg>';
