@@ -107,7 +107,7 @@ nav .w{display:flex;gap:6px;align-items:center;padding:8px 16px;min-height:62px}
 .tape .roll span::after{content:"✕";margin-left:40px;opacity:.6}
 @keyframes roll{to{transform:translateX(-50%)}}
 </style>
-<div class="tape" aria-label="Strona w budowie"><div class="roll" id="roll"></div></div>
+<div class="tape" aria-label="Turnieje o nagrody, nauka granatów, najlepsze mapy do nauki i wiele więcej"><div class="roll" id="roll"></div></div>
 
 <style>
 main{flex:1;padding:72px 16px 64px}
@@ -130,7 +130,7 @@ const SECTIONS=[];
 $('links').innerHTML=SECTIONS.map(s=>`<a href="${s[0]}">${s[1]}</a>`).join('');
 
 /* Taśma */
-const TAPE=['Teren budowy','Sekcje wpadają po kolei','Nie wchodzić bez celownika na głowie','Eco to nie wstyd','Kto nie trade\'uje, ten traci'];
+const TAPE=['Turnieje o nagrody','Nauka granatów','Najlepsze mapy do nauki','I wiele więcej!'];
 $('roll').innerHTML=[...TAPE,...TAPE].map(t=>`<span>${t}</span>`).join('');
 
 /* Postać: zmieniające się teksty w dymku */
